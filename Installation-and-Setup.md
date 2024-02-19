@@ -52,8 +52,8 @@ Source is submitted to the language server for classification within the languag
 If attempting to attach an existing project to the generator, or create a new generated project
 in an existing Solution, ensure the source analyzer and `.Includes` DLLs are present in the project config.
 
-Source is submitted to the language server and the resulting C# sources are added to the project
-at build. `.Includes.dll` is necessary to access source generator interfaces.
+These instructions are for Class Libraries and expect .NET 8. Later .NET versions should work just fine,
+assuming DI interfaces remain the same.
 
 6. Create a new .NET Class Library for generated content.
 
