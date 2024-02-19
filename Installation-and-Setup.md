@@ -1,5 +1,7 @@
 Start by finding the latest [release](https://github.com/jibini-net/SourceGeneration/releases) to get all the necessary files.
 
+<br />
+
 ### Install the Language Server
 
 1. **If you have previously installed the server,** uninstall the old version.
