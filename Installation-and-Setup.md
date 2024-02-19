@@ -30,7 +30,7 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 
 ### Install the Syntax Highlighting Extension
 
-To increase readability and the semantic meaning of code structure, this extension translates
+To increase readability and semantic significance of code structure, this extension translates
 classified spans of source text for display in Visual Studio.
 
 Source is submitted to the language server for classification within the language's parser.
