@@ -4,6 +4,10 @@ Start by finding the latest [release](https://github.com/jibini-net/SourceGenera
 
 ### Install the Language Server
 
+Parsing, source generation, and syntax highlighting are performed by a service which runs on
+the local machine. This language server runs outside of Visual Studio and accepts commands via
+the loopback network interface to analyze and compile sources.
+
 1. **If you have previously installed the server,** uninstall the old version.
 
     a. Search for "Add or remove programs" in the Start menu.
@@ -25,6 +29,12 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 <br />
 
 ### Install the Syntax Highlighting Extension
+
+To increase readability and the semantic meaning of code structure, this extension translates
+classified spans of source text for display in Visual Studio.
+
+Source is submitted to the language server for classification within the language's parser.
+
 4. **If you have previously installed the extension,** uninstall the old version.
 
     a. In Visual Studio, open "Extensions -> Manage Extensions..."
@@ -38,6 +48,12 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 <br />
 
 ### Project Setup Without a Template
+
+If attempting to attach an existing project to the generator, or create a new generated project
+in an existing Solution, ensure the source analyzer and `.Includes` DLLs are present in the project config.
+
+Source is submitted to the language server and the resulting C# sources are added to the project
+at build. `.Includes.dll` is necessary to access source generator interfaces.
 
 6. Create a new .NET Class Library for generated content.
 
