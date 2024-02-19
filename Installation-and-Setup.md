@@ -2,7 +2,7 @@ Start by finding the latest [release](https://github.com/jibini-net/SourceGenera
 
 ### Install the Language Server
 
-1. **If you have previously installed the server,** uninstall the previous version.
+1. **If you have previously installed the server,** uninstall the old version.
 
     a. Search for "Add or remove programs" in the Start menu.
 
@@ -20,8 +20,10 @@ Start by finding the latest [release](https://github.com/jibini-net/SourceGenera
 compilation errors and frozen editor screens within Visual Studio. Solutions which do not involve
 `.view` or `.model` files are unaffected.
 
+<br />
+
 ### Install the Syntax Highlighting Extension
-4. **If you have previously installed the extension,** uninstall the previous version.
+4. **If you have previously installed the extension,** uninstall the old version.
 
     a. In Visual Studio, open "Extensions -> Manage Extensions..."
 
@@ -30,6 +32,8 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
     c. Find and uninstall "SourceGenerator.VsEditor" from the list.
 
 5. Download and install the latest `.vsix`.
+
+<br />
 
 ### Project Setup Without a Template
 
@@ -75,6 +79,10 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 Now any `.model` or `.view` files in the project will be compiled, and the generated sources can
 be used by other projects in the Solution.
 
+<br />
+
 ### Model Adapter Interfaces
+
+<br />
 
 ### Projects Which Reference `.Includes`
