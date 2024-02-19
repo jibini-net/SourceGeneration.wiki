@@ -37,19 +37,44 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 
 7. Create a folder within that project named `.\Tools\SourceGenerator.VsAdapter\`.
 
-8. Extract the latest `.VsAdapter.zip` into the folder.
+    a. Extract the latest `.VsAdapter.zip` into the folder.
+
+8. Create another folder named `.\Tools\SourceGenerator.Includes`
+
+    a Download and place the latest `.Includes.dll` into the folder.
 
 9. In Visual Studio, right click on the Project and click "Edit Project File."
 
-    a. In `<PropertyGroup>`, add `<Nullable>disable</Nullable>`
+    a. Replace the `<Project>` node with `<Project Sdk="Microsoft.NET.Sdk">`.
 
-    b. Create the following node inside of `<Project>`:
+    b. In `<PropertyGroup>`, add `<Nullable>disable</Nullable>`
+
+    c. Create the following nodes inside of `<Project>`:
 
 ```
 <ItemGroup>
   <AdditionalFiles Include="**\*.model" />
   <AdditionalFiles Include="**\*.view" />
 </ItemGroup>
+
+<ItemGroup>
+  <Analyzer Include="Tools\SourceGenerator.VsAdapter\SourceGenerator.VsAdapter.dll" />
+</ItemGroup>
+
+<ItemGroup>
+  <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+</ItemGroup>
+
+<ItemGroup>
+  <Reference Include="SourceGenerator.Includes">
+    <HintPath>Tools\SourceGenerator.Includes\SourceGenerator.Includes.dll</HintPath>
+  </Reference>
+</ItemGroup>
 ```
+
+Now any `.model` or `.view` files in the project will be compiled, and the generated sources can
+be used by other projects in the Solution.
+
+### Model Adapter Interfaces
 
 ### Projects Which Reference `.Includes`
