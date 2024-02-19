@@ -55,7 +55,7 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 
     c. Create the following nodes inside of `<Project>`:
 
-```
+```xml
 <ItemGroup>
   <AdditionalFiles Include="**\*.model" />
   <AdditionalFiles Include="**\*.view" />
