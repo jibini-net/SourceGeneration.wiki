@@ -14,7 +14,7 @@ the loopback network interface to analyze and compile sources.
 
     b. Find and uninstall "SourceGenerator.Installer" from the list.
 
-2. Download the language server installer (`.exe`) or binaries (`.zip`).
+2. Download the language server installer (`.msi`) or binaries (`.zip`).
 
     a. **If you opt for the installer,** run and complete the installation process.
 
