@@ -43,7 +43,7 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 
     a. Extract the latest `.VsAdapter.zip` into the folder.
 
-8. Create another folder named `.\Tools\SourceGenerator.Includes`
+8. Create another folder named `.\Tools\SourceGenerator.Includes`.
 
     a Download and place the latest `.Includes.dll` into the folder.
 
@@ -51,7 +51,7 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 
     a. Replace the `<Project>` node with `<Project Sdk="Microsoft.NET.Sdk">`.
 
-    b. In `<PropertyGroup>`, add `<Nullable>disable</Nullable>`
+    b. In `<PropertyGroup>`, add `<Nullable>disable</Nullable>`.
 
     c. Create the following nodes inside of `<Project>`:
 
