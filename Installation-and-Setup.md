@@ -55,7 +55,7 @@ in an existing Solution, ensure the source analyzer and `.Includes` DLLs are pre
 These instructions are for Class Libraries and expect .NET 8. Later .NET versions should work just fine,
 assuming DI interfaces remain the same.
 
-6. Create a new .NET Class Library for generated content.
+6. **If there isn't already a project,** Create a new .NET Class Library for generated content.
 
 7. Create a folder within that project named `.\Tools\SourceGenerator.VsAdapter\`.
 
