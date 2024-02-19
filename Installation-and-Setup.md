@@ -45,7 +45,7 @@ compilation errors and frozen editor screens within Visual Studio. Solutions whi
 
     a. Extract the latest `.VsAdapter.zip` into the folder.
 
-8. Create another folder named `.\Tools\SourceGenerator.Includes`.
+8. Create another folder named `.\Tools\SourceGenerator.Includes\`.
 
     a Download and place the latest `.Includes.dll` into the folder.
 
