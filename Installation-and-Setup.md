@@ -92,6 +92,10 @@ assuming DI interfaces remain the same.
     <HintPath>Tools\SourceGenerator.Includes\SourceGenerator.Includes.dll</HintPath>
   </Reference>
 </ItemGroup>
+
+<ItemGroup>
+  <FrameworkReference Include="Microsoft.AspNetCore.App" />
+</ItemGroup>
 ```
 
 Now any `.model` or `.view` files in the project will be compiled, and the generated sources can
