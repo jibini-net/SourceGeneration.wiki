@@ -100,7 +100,7 @@ service {
 
  * `service`: Indicates a service definition.  
  * `AttemptLogin(string email, string password)`: Defines a method named `AttemptLogin` that accepts string parameters.  
- * `=> Account.WithSession`: Specifies the return type of the method (optional).'
+ * `=> Account.WithSession`: Specifies the return type of the method (optional).
 
 A DI-injectable interface named `Account.IService` is generated for both backend and frontend C# code. An interface is
 also generated called `Account.IBackendService`, which you must fully implement as a service class, then register for
@@ -188,12 +188,12 @@ and `input`.
  * Sub-components, defined in `.model` files, are denoted using
 capitalized names such as `MyComponent`.  
  * If your component has no `interface` entries, a default implementation named `MyComponent.Default`; register this as a DI-injectable service:
-```
+```csharp
 builder.Services.AddMyComponentView<MyComponentBase.Default>();
 ```
  * If your component defines `interface` entries, fully implement the `MyComponentBase` abstract
 class as a service class and inject that instead.
-```
+```csharp
 builder.Services.AddMyComponentView<MyComponentImpl>();
 ```
 
