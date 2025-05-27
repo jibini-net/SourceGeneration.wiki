@@ -65,6 +65,9 @@ repo {
   dbo.Account_GetWithPassword(string email)
     => Account.WithPassword,
 
+  dbo.List_WithSubRecords_Json()
+    => json List<Account.WithSubRecords>,
+
   ...
 }
 ```
@@ -72,6 +75,7 @@ repo {
  * `repo`: Indicates a repository definition.  
  * `dbo.Account_GetById(int id)`: Defines a method named `Account_GetById` which accepts an `int` parameter. The generated function will replace `.` characters with `__`; the underlying logic is implemented in SQL Server as a stored procedure.  
  * `=> Account`: Specifies the return type of the method (optional).  
+ * `json`: Denotes that the stored procedure will return JSON-formatted content (optional).  
  * `Account.WithPassword`: Returns an `Account` object, extended with the `WithPassword` partial class.
 
 Stored procedures are executed by the default implementation of `IModelDbAdapter`.
@@ -104,7 +108,11 @@ DI in the backend `Program.cs`.
 
 In `Program.cs`:
 ```csharp
-builder.Services.AddScoped<Account.IService, MyAccountService>();
+builder.Services.AddAccountBackend<MyAccountService>(); // Use backend services
+
+// - or -
+
+builder.Services.AddAccountFrontend(); // Use HTTP client services
 ```
 In `MyComponent.razor` or `MyBackendService.cs`:
 ```csharp
@@ -170,10 +178,25 @@ div(| class = {"d-flex flex-row gap-2"} |
 )
 ```
 
-The `|` characters are used to enclose attribute definitions within HTML tags.
-`dispatch(this, 'action', pars)` is a JS function used to trigger actions within
+ * The `|` characters are used to enclose attribute definitions within HTML tags and parameter lists for sub-components.  
+ * HTML attribute and sub-component parameter value expressions are wrapped with `{` and `}`.
+ * HTML attribute and sub-component parameters are C# expressions which can reference state.
+ * `dispatch(this, 'action', pars)` is a JS function used to trigger actions within
 the component, supporting passing action parameters as a JSON object.  
+ * Regular HTML elements are denoted using identifiers in lowercase, such as `button`
+and `input`.  
+ * Sub-components, defined in `.model` files, are denoted using
+capitalized names such as `MyComponent`.  
+ * If your component has no `interface` entries, a default implementation named `MyComponent.Default`; register this as a DI-injectable service:
+```
+builder.Services.AddMyComponentView<MyComponentBase.Default>();
+```
+ * If your component defines `interface` entries, fully implement the `MyComponentBase` abstract
+class as a service class and inject that instead.
+```
+builder.Services.AddMyComponentView<MyComponentImpl>();
+```
 
-Regular HTML elements are denoted using identifiers in lowercase, such as `button`
-and `input`. Sub-components, defined in `.model` files, are denoted using
-capitalized names such as `MyComponent`.
+More elaborate syntax and control flows are available, including conditionals and loops.
+Refer to the specific documentation for using flow-control and understanding how the DOM syntax
+tree is assembled.
